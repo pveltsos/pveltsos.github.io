@@ -163,6 +163,29 @@
   .language h3 { font-size: 1.125rem; font-weight: 700; color: var(--night); }
   .language p { color: var(--muted); }
 
+  /* Passions */
+  .passions-intro { font-size: clamp(1.1875rem, 1.9vw, 1.4375rem); max-width: 50ch; margin-bottom: 2rem; }
+  .passions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; }
+  .passion {
+    display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 1.25rem; align-items: start;
+    border: 1px solid var(--rule); border-radius: 16px; padding: 1.75rem;
+    background: linear-gradient(160deg, var(--white) 55%, rgba(31,181,161,.07));
+    transition: border-color .25s, box-shadow .25s;
+  }
+  .passion:hover { border-color: rgba(31,181,161,.6); box-shadow: 0 14px 36px -20px rgba(19,28,42,.35); }
+  .passion .badge {
+    width: 4rem; height: 4rem; border-radius: 50%; display: grid; place-items: center; overflow: hidden;
+    background: radial-gradient(circle at 30% 25%, var(--slate), var(--night)); color: var(--teal);
+  }
+  .passion .badge svg { width: 2rem; height: 2rem; transition: transform .5s cubic-bezier(.3,1.6,.5,1); }
+  .passion:hover .ball svg { transform: translateY(-5px) rotate(140deg); }
+  .passion:hover .bike svg { transform: translateX(4px) rotate(-6deg); }
+  .passion h3 { font-size: 1.1875rem; font-weight: 700; color: var(--night); }
+  .passion p { color: var(--muted); margin-top: .375rem; }
+  .passion .tag { margin-top: .875rem; color: var(--teal-ink); font-weight: 600; font-size: .9375rem; }
+  @media (max-width: 900px) { .passions { grid-template-columns: 1fr; } }
+  @media (prefers-reduced-motion: reduce) { .passion .badge svg { transition: none; } .passion:hover .badge svg { transform: none; } }
+
   /* Contact */
   .contact { padding: clamp(5rem, 11vw, 8rem) 0; text-align: left; }
   .contact .glow { width: 560px; height: 560px; background: rgba(31,181,161,.2); right: -160px; bottom: -200px; }
@@ -308,6 +331,25 @@
     </div>
   </section>
 
+  <section class="section" id="passions" aria-labelledby="passions-title">
+    <div class="wrap">
+      <div class="section-head"><h2 id="passions-title" data-i18n="passionsTitle">Passions</h2></div>
+      <div>
+        <p class="passions-intro reveal" data-i18n="passionsIntro"></p>
+        <div class="passions">
+          <div class="passion reveal">
+            <div class="badge ball"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M5.6 5.6a9 9 0 0 1 0 12.8"/><path d="M18.4 5.6a9 9 0 0 0 0 12.8"/></svg></div>
+            <div><h3 data-i18n="passion1Title"></h3><p data-i18n="passion1Text"></p><p class="tag" data-i18n="passion1Tag"></p></div>
+          </div>
+          <div class="passion reveal" style="--d:.08s">
+            <div class="badge bike"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5.5" cy="16.5" r="3.5"/><circle cx="18.5" cy="16.5" r="3.5"/><path d="M5.5 16.5 9 11h6l3.5 5.5"/><path d="M9 11 7.5 8H5"/><path d="M15 11l1.5-4H19"/><path d="M10.5 11l1.5 3h3"/></svg></div>
+            <div><h3 data-i18n="passion2Title"></h3><p data-i18n="passion2Text"></p><p class="tag" data-i18n="passion2Tag"></p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <section class="contact dark" id="contact" aria-labelledby="contact-title">
     <div class="grid-bg" data-speed="0.1"></div>
     <div class="glow"></div>
@@ -380,7 +422,11 @@ const t = {
     contactText: "I am always open to new opportunities and collaborations. Email me or connect on LinkedIn.",
     allRights: "All rights reserved.",
     stat1: "years in global health", stat2: "countries", stat3: "low- and middle-income countries",
-    scroll: "Scroll to explore"
+    scroll: "Scroll to explore",
+    passionsTitle: "Passions",
+    passionsIntro: "When I'm not geeking out or digitalizing health…",
+    passion1Title: "Tennis", passion1Text: "You can find me on the court, racquet in hand, ready for a game of tennis.", passion1Tag: "Game, set, match!",
+    passion2Title: "Motorcycle touring", passion2Text: "I love the freedom of the open road on my touring motorbike.", passion2Tag: "Two wheels, endless roads."
   },
   fr: {
     langSwitch: "English",
@@ -432,7 +478,11 @@ const t = {
     contactText: "Je suis toujours ouvert à de nouvelles opportunités et collaborations. Écrivez-moi ou retrouvez-moi sur LinkedIn.",
     allRights: "Tous droits réservés.",
     stat1: "ans en santé mondiale", stat2: "pays", stat3: "pays à revenu faible ou intermédiaire",
-    scroll: "Défiler pour découvrir"
+    scroll: "Défiler pour découvrir",
+    passionsTitle: "Passions",
+    passionsIntro: "Quand je ne numérise pas la santé ou que je ne suis pas derrière mon ordi…",
+    passion1Title: "Tennis", passion1Text: "Vous pouvez me trouver sur le court, raquette en main, prêt pour une partie de tennis.", passion1Tag: "Jeu, set et match !",
+    passion2Title: "Moto", passion2Text: "J'adore la liberté de la route sur ma moto de tourisme.", passion2Tag: "Deux roues, des routes sans fin."
   }
 };
 
