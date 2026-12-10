@@ -164,7 +164,7 @@
   .language p { color: var(--muted); }
 
   /* Passions */
-  .passions-intro { font-size: clamp(1.1875rem, 1.9vw, 1.4375rem); max-width: 50ch; margin-bottom: 2rem; }
+  .passions-intro { font-size: clamp(1.1875rem, 1.9vw, 1.4375rem); max-width: 50ch; margin-bottom: 3rem; }
   .passions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; }
   .passion {
     display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 1.25rem; align-items: start;
@@ -173,9 +173,32 @@
     transition: border-color .25s, box-shadow .25s;
   }
   .passion:hover { border-color: rgba(31,181,161,.6); box-shadow: 0 14px 36px -20px rgba(19,28,42,.35); }
+  .passion { position: relative; }
   .passion .badge {
     width: 4rem; height: 4rem; border-radius: 50%; display: grid; place-items: center; overflow: hidden;
     background: radial-gradient(circle at 30% 25%, var(--slate), var(--night)); color: var(--teal);
+    border: 0; padding: 0; font: inherit; cursor: pointer; touch-action: manipulation;
+    user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent;
+  }
+  .passion .badge:focus-visible { outline: 2px solid var(--teal); outline-offset: 4px; border-radius: 50%; }
+
+  /* Easter eggs */
+  .egg-layer { position: absolute; left: 0; top: 0; width: 100%; height: 0; z-index: 30; pointer-events: none; }
+  .egg-sprite { position: absolute; color: var(--teal); will-change: transform; }
+  .egg-sprite svg { width: 100%; height: 100%; display: block; overflow: visible; }
+  .egg-sprite .wheel { transform-box: fill-box; transform-origin: center; animation: egg-spin .3s linear infinite; }
+  @keyframes egg-spin { to { transform: rotate(360deg); } }
+  .egg-swoosh { position: absolute; width: 96px; height: 64px; color: var(--teal); }
+  .egg-trail {
+    position: absolute; height: 3px; border-radius: 2px;
+    background: repeating-linear-gradient(90deg, var(--teal) 0 10px, transparent 10px 20px);
+  }
+  .egg-puff { position: absolute; width: 10px; height: 10px; border-radius: 50%; background: rgba(90,102,119,.45); }
+  .egg-pill {
+    position: absolute; top: -.875rem; right: 1.25rem; opacity: 0; pointer-events: none;
+    background: var(--night); color: var(--teal); font-weight: 800; font-size: .9375rem;
+    font-variant-numeric: tabular-nums; letter-spacing: .01em; white-space: nowrap;
+    padding: .375rem .875rem; border-radius: 999px; box-shadow: 0 8px 20px -10px rgba(19,28,42,.6);
   }
   .passion .badge svg { width: 2rem; height: 2rem; transition: transform .5s cubic-bezier(.3,1.6,.5,1); }
   .passion:hover .ball svg { transform: translateY(-5px) rotate(140deg); }
@@ -338,11 +361,11 @@
         <p class="passions-intro reveal" data-i18n="passionsIntro"></p>
         <div class="passions">
           <div class="passion reveal">
-            <div class="badge ball"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M5.6 5.6a9 9 0 0 1 0 12.8"/><path d="M18.4 5.6a9 9 0 0 0 0 12.8"/></svg></div>
+            <button class="badge ball" type="button" data-egg="tennis" data-i18n-aria="eggTennis" data-i18n-title="eggHint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M5.6 5.6a9 9 0 0 1 0 12.8"/><path d="M18.4 5.6a9 9 0 0 0 0 12.8"/></svg></button>
             <div><h3 data-i18n="passion1Title"></h3><p data-i18n="passion1Text"></p><p class="tag" data-i18n="passion1Tag"></p></div>
           </div>
           <div class="passion reveal" style="--d:.08s">
-            <div class="badge bike"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5.5" cy="16.5" r="3.5"/><circle cx="18.5" cy="16.5" r="3.5"/><path d="M5.5 16.5 9 11h6l3.5 5.5"/><path d="M9 11 7.5 8H5"/><path d="M15 11l1.5-4H19"/><path d="M10.5 11l1.5 3h3"/></svg></div>
+            <button class="badge bike" type="button" data-egg="bike" data-i18n-aria="eggBike" data-i18n-title="eggHint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5.5" cy="16.5" r="3.5"/><circle cx="18.5" cy="16.5" r="3.5"/><path d="M5.5 16.5 9 11h6l3.5 5.5"/><path d="M9 11 7.5 8H5"/><path d="M15 11l1.5-4H19"/><path d="M10.5 11l1.5 3h3"/></svg></button>
             <div><h3 data-i18n="passion2Title"></h3><p data-i18n="passion2Text"></p><p class="tag" data-i18n="passion2Tag"></p></div>
           </div>
         </div>
@@ -426,7 +449,8 @@ const t = {
     passionsTitle: "Passions",
     passionsIntro: "When I'm not geeking out or digitalizing health…",
     passion1Title: "Tennis", passion1Text: "You can find me on the court, racquet in hand, ready for a game of tennis.", passion1Tag: "Game, set, match!",
-    passion2Title: "Motorcycle touring", passion2Text: "I love the freedom of the open road on my touring motorbike.", passion2Tag: "Two wheels, endless roads."
+    passion2Title: "Motorcycle touring", passion2Text: "I love the freedom of the open road on my touring motorbike.", passion2Tag: "Two wheels, endless roads.",
+    eggHint: "Try a double-click", eggTennis: "Serve a tennis ball", eggBike: "Take the motorbike for a ride"
   },
   fr: {
     langSwitch: "English",
@@ -482,7 +506,8 @@ const t = {
     passionsTitle: "Passions",
     passionsIntro: "Quand je ne numérise pas la santé ou que je ne suis pas derrière mon ordi…",
     passion1Title: "Tennis", passion1Text: "Vous pouvez me trouver sur le court, raquette en main, prêt pour une partie de tennis.", passion1Tag: "Jeu, set et match !",
-    passion2Title: "Moto", passion2Text: "J'adore la liberté de la route sur ma moto de tourisme.", passion2Tag: "Deux roues, des routes sans fin."
+    passion2Title: "Moto", passion2Text: "J'adore la liberté de la route sur ma moto de tourisme.", passion2Tag: "Deux roues, des routes sans fin.",
+    eggHint: "Essayez un double-clic", eggTennis: "Servir une balle de tennis", eggBike: "Partir en balade à moto"
   }
 };
 
@@ -502,6 +527,8 @@ function render() {
     const v = d[el.dataset.i18n];
     if (v !== undefined) el.innerHTML = v;
   });
+  document.querySelectorAll('[data-i18n-aria]').forEach(el => el.setAttribute('aria-label', d[el.dataset.i18nAria]));
+  document.querySelectorAll('[data-i18n-title]').forEach(el => el.title = d[el.dataset.i18nTitle]);
   button.textContent = d.langSwitch;
   button.lang = lang === 'en' ? 'fr' : 'en';
 }
@@ -663,6 +690,191 @@ const revealer = new IntersectionObserver(entries => {
   for (const e of entries) if (e.isIntersecting) { e.target.classList.add('in'); revealer.unobserve(e.target); }
 }, { rootMargin: '0px 0px -8% 0px', threshold: .12 });
 document.querySelectorAll('.reveal').forEach(el => revealer.observe(el));
+
+/* ---------- Easter eggs: double-click (or Enter) on the passion icons ---------- */
+const eggLayer = document.createElement('div');
+eggLayer.className = 'egg-layer';
+document.body.appendChild(eggLayer);
+
+const BIKE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+  '<g class="wheel"><circle cx="5.5" cy="16.5" r="3.5"/><path d="M5.5 13.6v5.8M2.6 16.5h5.8" stroke-width="1"/></g>' +
+  '<g class="wheel"><circle cx="18.5" cy="16.5" r="3.5"/><path d="M18.5 13.6v5.8M15.6 16.5h5.8" stroke-width="1"/></g>' +
+  '<path d="M5.5 16.5 9 11h6l3.5 5.5"/><path d="M9 11 7.5 8H5"/><path d="M15 11l1.5-4H19"/><path d="M10.5 11l1.5 3h3"/></svg>';
+
+function spriteAt(svg, markup, scale) {
+  const r = svg.getBoundingClientRect(), s = scale || 1;
+  const w = r.width * s, h = r.height * s;
+  const el = document.createElement('div');
+  el.className = 'egg-sprite';
+  el.style.cssText = `left:${r.left + scrollX + (r.width - w) / 2}px;top:${r.top + scrollY + (r.height - h) / 2}px;width:${w}px;height:${h}px`;
+  el.innerHTML = markup;
+  eggLayer.appendChild(el);
+  return el;
+}
+
+function pill(card, text, ms) {
+  let p = card.querySelector('.egg-pill');
+  if (!p) { p = document.createElement('div'); p.className = 'egg-pill'; p.setAttribute('role', 'status'); card.appendChild(p); }
+  p.textContent = text;
+  p.getAnimations().forEach(a => a.cancel());
+  p.animate([
+    { opacity: 0, transform: 'translateY(8px) scale(.85)' },
+    { opacity: 1, transform: 'translateY(0) scale(1.08)', offset: .1 },
+    { opacity: 1, transform: 'none', offset: .16 },
+    { opacity: 1, transform: 'none', offset: .86 },
+    { opacity: 0, transform: 'translateY(-6px)' }
+  ], { duration: ms, easing: 'ease-out', fill: 'forwards' });
+}
+
+const finished = a => a.finished.catch(() => {});
+let score = 0;
+
+async function serve(btn, card) {
+  const step = score % 4; score++;
+  const label = step === 3 ? t[lang].passion1Tag : ['15–0', '30–0', '40–0'][step];
+  if (reduce) { pill(card, label, 2200); return; }
+
+  const svg = btn.querySelector('svg');
+  const r = svg.getBoundingClientRect();
+  const vw = document.documentElement.clientWidth;
+  const balls = [0, 1, 2, 3].map(i => {
+    const b = spriteAt(svg, svg.outerHTML);
+    if (i) b.style.opacity = String(.5 - i * .12);
+    return b;
+  });
+  svg.style.opacity = '0';
+
+  // Toss
+  await Promise.all(balls.map(b => finished(b.animate(
+    [{ transform: 'translate(0,0)' }, { transform: 'translate(0,-74px) rotate(-60deg)', offset: .7 }, { transform: 'translate(0,-64px) rotate(-80deg)' }],
+    { duration: 520, easing: 'cubic-bezier(.2,.7,.3,1)', fill: 'forwards' }))));
+
+  // Racquet swoosh
+  const sw = document.createElement('div');
+  sw.className = 'egg-swoosh';
+  sw.style.left = `${r.left + scrollX + r.width / 2 - 70}px`;
+  sw.style.top = `${r.top + scrollY - 64 - 20}px`;
+  sw.innerHTML = '<svg viewBox="0 0 96 64" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"><path pathLength="1" d="M8 58C24 40 46 30 88 22" stroke-dasharray="1" stroke-dashoffset="1"/></svg>';
+  eggLayer.appendChild(sw);
+  const path = sw.querySelector('path');
+  path.animate([{ strokeDashoffset: 1 }, { strokeDashoffset: 0 }], { duration: 160, easing: 'ease-out', fill: 'forwards' });
+  sw.animate([{ opacity: 1 }, { opacity: 1, offset: .5 }, { opacity: 0 }], { duration: 480, fill: 'forwards' }).onfinish = () => sw.remove();
+  pill(card, label, 2400);
+
+  // Ace: fly off to the right
+  const dx = vw - r.left + 120;
+  await Promise.all(balls.map((b, i) => finished(b.animate([
+    { transform: 'translate(0,-64px) rotate(-80deg) scale(1)' },
+    { transform: `translate(${dx * .5}px,-118px) rotate(420deg) scale(.85)`, offset: .5 },
+    { transform: `translate(${dx}px,-60px) rotate(900deg) scale(.7)` }
+  ], { duration: 620, delay: i * 28, easing: 'cubic-bezier(.45,0,.85,.55)', fill: 'forwards' }))));
+  balls.forEach(b => b.remove());
+
+  // New ball drops back into the badge
+  svg.style.opacity = '';
+  await finished(svg.animate([
+    { transform: 'translateY(-26px)', opacity: 0 },
+    { transform: 'translateY(0)', opacity: 1, offset: .55 },
+    { transform: 'translateY(-7px)', offset: .75 },
+    { transform: 'translateY(0)' }
+  ], { duration: 650, easing: 'ease-out' }));
+}
+
+async function ride(btn, card) {
+  pill(card, t[lang].passion2Tag, reduce ? 2200 : 3000);
+  if (reduce) return;
+
+  const svg = btn.querySelector('svg');
+  const r = svg.getBoundingClientRect();
+  const vw = document.documentElement.clientWidth;
+  const bike = spriteAt(svg, BIKE, 1.3);
+  bike.style.transformOrigin = '23% 84%';
+  svg.style.opacity = '0';
+  // The road is the top edge of the card: hop up onto it, ride, drop back in.
+  const b0 = bike.getBoundingClientRect();
+  const road = card.getBoundingClientRect().top;
+  const up = road - (b0.top + b0.height * .86);
+
+  const trails = [];
+  function trail(x) {
+    const el = document.createElement('div');
+    el.className = 'egg-trail';
+    const b = bike.getBoundingClientRect();
+    el.style.left = `${x + scrollX}px`;
+    el.style.top = `${road + scrollY - 1}px`;
+    el.style.width = '0px';
+    eggLayer.appendChild(el);
+    trails.push(el);
+    return el;
+  }
+  let current = null, running = true, lastPuff = 0;
+  (function tick(now) {
+    if (!running) return;
+    const b = bike.getBoundingClientRect();
+    const rear = b.left + b.width * .23;
+    if (current) current.style.width = `${Math.max(0, rear - parseFloat(current.style.left) + scrollX)}px`;
+    if (now - lastPuff > 70 && b.left < vw && b.right > 0) {
+      lastPuff = now;
+      const p = document.createElement('div');
+      p.className = 'egg-puff';
+      p.style.left = `${rear + scrollX - 10}px`;
+      p.style.top = `${b.top + scrollY + b.height * .62}px`;
+      eggLayer.appendChild(p);
+      p.animate([
+        { transform: 'translate(0,0) scale(.4)', opacity: .55 },
+        { transform: `translate(${-20 - Math.random() * 14}px,${-8 - Math.random() * 10}px) scale(1.9)`, opacity: 0 }
+      ], { duration: 720, easing: 'ease-out' }).onfinish = () => p.remove();
+    }
+    requestAnimationFrame(tick);
+  })(performance.now());
+
+  // Leg 1: wheelie, then ride off to the right
+  current = trail(r.left + r.width * .23);
+  const out = vw - r.left + 80;
+  await finished(bike.animate([
+    { transform: 'translate(0,0) rotate(0)' },
+    { transform: 'translate(-4px,0) rotate(-18deg)', offset: .14 },
+    { transform: `translate(${out * .06}px,${up - 14}px) rotate(-14deg)`, offset: .26 },
+    { transform: `translate(${out * .14}px,${up}px) rotate(0deg)`, offset: .36 },
+    { transform: `translate(${out * .32}px,${up}px) rotate(0deg)`, offset: .5 },
+    { transform: `translate(${out * .62}px,${up - 1}px) rotate(1deg)`, offset: .74 },
+    { transform: `translate(${out}px,${up}px) rotate(0)` }
+  ], { duration: 1700, easing: 'cubic-bezier(.45,0,.55,1)', fill: 'forwards' }));
+
+  // Leg 2: come back round from the left and brake into the badge
+  current = trail(0);
+  await finished(bike.animate([
+    { transform: `translate(${-(r.left + 90)}px,${up}px) rotate(0)` },
+    { transform: `translate(0px,${up}px) rotate(0)`, offset: .72 },
+    { transform: `translate(4px,${up * .4 - 10}px) rotate(8deg)`, offset: .84 },
+    { transform: 'translate(0,3px) rotate(0)', offset: .94 },
+    { transform: 'translate(0,0) rotate(0)' }
+  ], { duration: 1500, easing: 'cubic-bezier(.25,.6,.35,1)', fill: 'forwards' }));
+  current = null;
+
+  running = false;
+  bike.remove();
+  svg.style.opacity = '';
+  trails.forEach(el => el.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 900, easing: 'ease-in' }).onfinish = () => el.remove());
+}
+
+const busy = new Set();
+document.querySelectorAll('[data-egg]').forEach(btn => {
+  let lastClick = 0;
+  btn.addEventListener('click', async e => {
+    const now = performance.now();
+    const keyboard = e.detail === 0;
+    const double = now - lastClick < 400;
+    lastClick = double ? 0 : now;
+    if (!keyboard && !double) return;
+    window.getSelection()?.removeAllRanges();
+    if (busy.has(btn)) return;
+    busy.add(btn);
+    const card = btn.closest('.passion');
+    try { await (btn.dataset.egg === 'tennis' ? serve(btn, card) : ride(btn, card)); }
+    finally { busy.delete(btn); }
+  });
+});
 
 /* ---------- Count up the hero figures ---------- */
 if (!reduce) {
