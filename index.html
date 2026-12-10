@@ -1,656 +1,364 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Philippe Veltsos</title>
-    <meta name="description" content="Philippe Veltsos - Digital health, digital transformation and Digital Public Infrastructure.">
-    <link rel="canonical" href="https://philippe.veltsos.com/">
-    <link rel="icon" type="image/x-icon" href="images/favicon.ico">
-    <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        'primary': {
-                            500: '#44546a',
-                            600: '#3a4658',
-                        },
-                        'primary-badge': 'rgba(68, 84, 106, 0.5)',
-                    },
-                },
-            },
-        };
-    </script>
-    <style>
-        body {
-            font-family: 'Inter', sans-serif;
-            background-color: #f3f4f6;
-            color: #1f2937;
-        }
-        .text-animation {
-            opacity: 0;
-            transform: translateY(20px);
-            animation: fadeInText 1s ease-out forwards;
-        }
-        @keyframes fadeInText {
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-        .header-bg {
-            background-color: #ffffff;
-            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-        }
-        .card {
-            transition: transform 0.3s ease;
-        }
-        .card:hover {
-            transform: translateY(-5px);
-        }
-        .contact-icon {
-            transition: transform 0.3s ease;
-        }
-        .contact-icon:hover {
-            transform: scale(1.1);
-        }
-        /* Custom scrollbar for better aesthetics */
-        ::-webkit-scrollbar {
-            width: 8px;
-        }
-        ::-webkit-scrollbar-track {
-            background: #e5e7eb;
-        }
-        ::-webkit-scrollbar-thumb {
-            background-color: #6b7280;
-            border-radius: 4px;
-        }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Philippe Veltsos</title>
+<meta name="description" content="Philippe Veltsos – digital health, digital transformation and Digital Public Infrastructure.">
+<link rel="canonical" href="https://philippe.veltsos.com/">
+<link rel="icon" type="image/x-icon" href="images/favicon.ico">
+<link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --white: #FFFFFF;
+    --ink: #1E2733;
+    --slate: #44546A;
+    --slate-dark: #333F50;
+    --muted: #5D6878;
+    --rule: #DCE1E7;
+    --wash: #F3F5F8;
+    --wrap: 1120px;
+    --gutter: clamp(1.25rem, 4vw, 2.5rem);
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  body {
+    margin: 0;
+    font-family: 'Public Sans', system-ui, sans-serif;
+    font-size: 1.0625rem;
+    line-height: 1.6;
+    color: var(--ink);
+    background: var(--white);
+    -webkit-font-smoothing: antialiased;
+  }
+  img { max-width: 100%; height: auto; display: block; }
+  a { color: var(--slate); text-underline-offset: 0.2em; text-decoration-thickness: 1px; }
+  a:hover { color: var(--slate-dark); text-decoration-thickness: 2px; }
+  :focus-visible { outline: 2px solid var(--slate); outline-offset: 3px; border-radius: 2px; }
+  h1, h2, h3, p { margin: 0; }
 
-        .text-hover-effect {
-            cursor: pointer;
-            transition: color 0.3s ease;
-            position: relative;
-            display: inline-block;
-        }
-        .text-hover-effect:hover {
-            color: #44546a;
-        }
-        .hover-text {
-            position: absolute;
-            top: 50%;
-            left: 50%;
-            transform: translate(-50%, -50%);
-            white-space: nowrap;
-            opacity: 0;
-            transition: opacity 0.3s ease;
-            color: #fff;
-            background-color: #44546a;
-            padding: 4px 8px;
-            border-radius: 6px;
-        }
-        .text-hover-effect:hover .hover-text {
-            opacity: 1;
-        }
-    </style>
+  .wrap { max-width: var(--wrap); margin: 0 auto; padding: 0 var(--gutter); }
+  .skip { position: absolute; left: -999px; }
+  .skip:focus { left: 1rem; top: 1rem; background: var(--white); padding: .5rem 1rem; z-index: 10; }
+
+  /* Header */
+  .site-header {
+    position: sticky; top: 0; z-index: 5;
+    background: rgba(255,255,255,.94);
+    backdrop-filter: blur(6px);
+    border-bottom: 1px solid var(--rule);
+  }
+  .site-header .wrap { display: flex; align-items: center; gap: 2rem; height: 4.25rem; }
+  .mark img { height: 2.25rem; width: auto; }
+  .nav { display: flex; gap: 1.75rem; margin-left: auto; }
+  .nav a { color: var(--muted); text-decoration: none; font-size: .9375rem; font-weight: 500; }
+  .nav a:hover { color: var(--ink); }
+  .lang {
+    font: inherit; font-size: .875rem; font-weight: 600;
+    color: var(--slate); background: none;
+    border: 1px solid var(--rule); border-radius: 999px;
+    padding: .375rem .875rem; cursor: pointer;
+  }
+  .lang:hover { border-color: var(--slate); }
+
+  /* Hero */
+  .hero { padding: clamp(4rem, 10vw, 8rem) 0 clamp(4rem, 9vw, 7rem); }
+  .hero .wrap { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(2.5rem, 6vw, 5rem); align-items: center; }
+  .hero h1 { margin: 0; }
+  .hero h1 img { width: 100%; max-width: 440px; }
+  .statement { font-size: clamp(1.625rem, 3vw, 2.25rem); line-height: 1.25; font-weight: 600; letter-spacing: -0.015em; max-width: 22ch; }
+  .summary { margin-top: 1.25rem; color: var(--muted); font-size: 1.125rem; max-width: 46ch; }
+  .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 1.5rem; margin-top: 2.25rem; }
+  .button {
+    display: inline-block; background: var(--slate); color: var(--white);
+    text-decoration: none; font-weight: 600; padding: .8rem 1.5rem; border-radius: 6px;
+  }
+  .button:hover { background: var(--slate-dark); color: var(--white); }
+
+  /* Sections */
+  .section { border-top: 1px solid var(--rule); padding: clamp(3.5rem, 8vw, 6rem) 0; }
+  .section .wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 3fr); gap: clamp(1.5rem, 5vw, 4rem); }
+  .section h2 { font-size: 1.25rem; font-weight: 700; letter-spacing: -0.005em; color: var(--slate); }
+  .section-head { position: sticky; top: 6rem; align-self: start; }
+
+  .lead { font-size: clamp(1.1875rem, 1.8vw, 1.375rem); line-height: 1.6; max-width: 62ch; }
+  .lead b { font-weight: 600; }
+
+  .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: clamp(2rem, 4vw, 3.5rem); row-gap: 2.75rem; }
+  .item h3 { font-size: 1.125rem; font-weight: 600; margin-bottom: .5rem; line-height: 1.35; }
+  .item p { color: var(--muted); max-width: 52ch; }
+
+  .rows { border-top: 1px solid var(--rule); }
+  .row { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 1.5rem; padding: 1.5rem 0; border-bottom: 1px solid var(--rule); }
+  .row h3 { font-size: 1.0625rem; font-weight: 600; line-height: 1.4; }
+  .row p { color: var(--muted); }
+
+  .languages { display: flex; flex-wrap: wrap; gap: 1rem 4rem; }
+  .languages h3 { font-size: 1.125rem; font-weight: 600; }
+  .languages p { color: var(--muted); }
+
+  /* Contact */
+  .contact { background: var(--wash); border-top: 1px solid var(--rule); padding: clamp(4rem, 9vw, 7rem) 0; }
+  .contact h2 { font-size: clamp(1.75rem, 3.5vw, 2.5rem); font-weight: 700; letter-spacing: -0.02em; }
+  .contact p { margin-top: 1rem; color: var(--muted); font-size: 1.125rem; max-width: 52ch; }
+  .email { display: inline-block; margin-top: 2rem; font-size: clamp(1.25rem, 2.6vw, 1.75rem); font-weight: 600; }
+  .links { display: flex; gap: 1.75rem; margin-top: 1.5rem; }
+  .links a { font-weight: 500; }
+
+  footer { padding: 2rem 0; color: var(--muted); font-size: .875rem; }
+
+  @media (max-width: 860px) {
+    .nav { display: none; }
+    .lang { margin-left: auto; }
+    .hero .wrap, .section .wrap { grid-template-columns: 1fr; }
+    .hero h1 img { max-width: 320px; }
+    .section-head { position: static; }
+    .grid-2 { grid-template-columns: 1fr; row-gap: 2.25rem; }
+  }
+  @media (max-width: 560px) {
+    .row { grid-template-columns: 1fr; gap: .375rem; }
+  }
+</style>
 </head>
-<body class="bg-gray-100 flex flex-col min-h-screen">
+<body>
+<a class="skip" href="#main" data-i18n="skip">Skip to content</a>
 
-    <!-- Header -->
-    <header class="header-bg sticky top-0 z-50">
-        <nav class="container mx-auto px-4 py-4 flex justify-between items-center relative max-w-7xl">
-            <a href="#" class="text-xl font-bold text-gray-900 rounded-md p-2 hover:bg-gray-100">
-                <span id="name">Philippe Veltsos</span>
-            </a>
-            <div class="flex items-center space-x-4">
-                <!-- Desktop Navigation Menu -->
-                <nav class="hidden md:flex items-center space-x-6 text-sm">
-                    <a href="#about" class="text-gray-600 hover:text-primary-500 font-medium transition-colors" id="nav-about">About Me</a>
-                    <a href="#experience" class="text-gray-600 hover:text-primary-500 font-medium transition-colors" id="nav-experience">Experience</a>
-                    <a href="#skills" class="text-gray-600 hover:text-primary-500 font-medium transition-colors" id="nav-skills">Skills</a>
-                    <a href="#education" class="text-gray-600 hover:text-primary-500 font-medium transition-colors" id="nav-education">Education</a>
-                    <a href="#languages" class="text-gray-600 hover:text-primary-500 font-medium transition-colors" id="nav-languages">Languages</a>
-                    <!-- <a href="#interests" class="text-gray-600 hover:text-primary-500 font-medium transition-colors" id="nav-interests">Interests</a>-->
-                    <a href="#contact" class="text-gray-600 hover:text-primary-500 font-medium transition-colors" id="nav-contact">Contact me</a>
-                </nav>
-                <button id="lang-switcher" class="bg-gray-200 text-gray-800 font-semibold py-2 px-4 rounded-full shadow-md hover:bg-gray-300 transition-colors hidden md:block">
-                    <span id="lang-text">Français</span>
-                </button>
+<header class="site-header">
+  <div class="wrap">
+    <a class="mark" href="#top" aria-label="Philippe Veltsos, back to top"><img src="images/VP logo.png" alt="" width="72" height="36"></a>
+    <nav class="nav" aria-label="Sections">
+      <a href="#about" data-i18n="navAbout">About</a>
+      <a href="#experience" data-i18n="navExperience">Experience</a>
+      <a href="#skills" data-i18n="navSkills">Skills</a>
+      <a href="#education" data-i18n="navEducation">Education</a>
+      <a href="#contact" data-i18n="navContact">Contact</a>
+    </nav>
+    <button class="lang" id="lang" type="button" lang="fr">Français</button>
+  </div>
+</header>
 
-                <!-- Hamburger Menu Button (for mobile) -->
-                <button id="menu-button" class="md:hidden text-gray-800 focus:outline-none">
-                    <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path>
-                    </svg>
-                </button>
-            </div>
-        </nav>
-        <!-- Mobile Menu (initially hidden) -->
-        <div id="mobile-menu" class="absolute top-full left-0 right-0 bg-white shadow-lg py-4 px-4 hidden transition-all duration-300 ease-in-out md:hidden">
-            <nav class="flex flex-col space-y-4 text-center text-sm">
-                <a href="#about" class="text-gray-700 hover:text-primary-500 font-medium transition-colors py-2 rounded-md hover:bg-gray-100" id="mobile-nav-about">About Me</a>
-                <a href="#experience" class="text-gray-700 hover:text-primary-500 font-medium transition-colors py-2 rounded-md hover:bg-gray-100" id="mobile-nav-experience">Experience</a>
-                <a href="#skills" class="text-gray-700 hover:text-primary-500 font-medium transition-colors py-2 rounded-md hover:bg-gray-100" id="mobile-nav-skills">Skills</a>
-                <a href="#education" class="text-gray-700 hover:text-primary-500 font-medium transition-colors py-2 rounded-md hover:bg-gray-100" id="mobile-nav-education">Education</a>
-                <a href="#languages" class="text-gray-700 hover:text-primary-500 font-medium transition-colors py-2 rounded-md hover:bg-gray-100" id="mobile-nav-languages">Languages</a>
-                <!--<a href="#interests" class="text-gray-700 hover:text-primary-500 font-medium transition-colors py-2 rounded-md hover:bg-gray-100" id="mobile-nav-interests">Interests</a>-->
-                <a href="#contact" class="text-gray-700 hover:text-primary-500 font-medium transition-colors py-2 rounded-md hover:bg-gray-100" id="mobile-nav-contact">Contact me</a>
-                <button id="mobile-lang-switcher" class="bg-gray-200 text-gray-800 font-semibold py-2 px-4 rounded-full shadow-md hover:bg-gray-300 transition-colors mt-4">
-                    <span id="mobile-lang-text">Français</span>
-                </button>
-            </nav>
+<main id="main">
+  <section class="hero" id="top">
+    <div class="wrap">
+      <h1><img src="images/VP logo - Full.png" alt="Philippe Veltsos" width="992" height="440"></h1>
+      <div>
+        <p class="statement" data-i18n="statement">Driving impact through digital transformation and innovation.</p>
+        <p class="summary" data-i18n="summary">Digital health and Digital Public Infrastructure leader, with more than 20 years of work across 30+ countries.</p>
+        <div class="actions">
+          <a class="button" href="mailto:philippe@veltsos.com" data-i18n="emailBtn">Email me</a>
+          <a href="https://linkedin.com/in/veltsos" target="_blank" rel="noopener">LinkedIn</a>
         </div>
-    </header>
+      </div>
+    </div>
+  </section>
 
-    <!-- Main Content -->
-    <main class="flex-grow container mx-auto px-4 py-12 md:py-20 max-w-7xl">
-        
-        <!-- Intro Section -->
-        <section class="text-center mb-16 md:mb-24">
-            <div class="relative w-32 h-32 md:w-48 md:h-48 mx-auto rounded-full overflow-hidden shadow-lg border-4 border-gray-300 transform transition-transform duration-500 hover:scale-105 mb-6">
-                <img src="images/header-image.png" alt="Profile picture of Philippe Veltsos" class="w-full h-full object-cover">
-            </div>
-            <h1 class="text-4xl md:text-6xl font-extrabold text-gray-900 leading-tight mb-4 text-animation" style="animation-delay: 0.2s;">
-                <span id="hello">Hello, I'm</span> <span class="text-primary-500">Philippe Veltsos</span>
-            </h1>
-            <p class="text-lg md:text-xl text-gray-600 mb-8 max-w-2xl mx-auto text-animation" style="animation-delay: 0.4s;">
-                <span id="bio">Driving Impact through digital transformation and innovation.</span>
-            </p>
-        </section>
+  <section class="section" id="about" aria-labelledby="about-title">
+    <div class="wrap">
+      <div class="section-head"><h2 id="about-title" data-i18n="aboutTitle">About</h2></div>
+      <p class="lead" data-i18n="aboutP1"></p>
+    </div>
+  </section>
 
-        <!-- About Section -->
-        <section id="about" class="mb-16 md:mb-24">
-            <h2 class="text-3xl md:text-4xl font-bold text-center text-primary-500 mb-8 text-animation" style="animation-delay: 0.6s;">
-                <span id="about-title">About Me</span>
-            </h2>
-            <div class="bg-white p-6 md:p-10 rounded-xl shadow-md grid grid-cols-1 md:grid-cols-2 gap-8 items-center text-animation" style="animation-delay: 0.8s;">
-                <div>
-                    <img src="images/header-image.png" alt="Illustration of a clean workspace" class="rounded-lg shadow-sm" width="400px">
-                </div>
-                <div class="space-y-4 text-gray-700">
-                    <p id="about-p1"></p>
-                </div>
-            </div>
-        </section>
-        
-        <!-- Experience Section -->
-        <section id="experience" class="mb-16 md:mb-24">
-            <h2 class="text-3xl md:text-4xl font-bold text-center text-primary-500 mb-8 text-animation" style="animation-delay: 1.0s;">
-                <span id="experience-title">Experience</span>
-            </h2>
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 text-animation" style="animation-delay: 1.2s;">
-                <div class="card p-6 rounded-xl shadow-md text-center bg-white">
-                    <h3 class="text-xl font-semibold text-gray-900 mb-2" id="experience-1-title">Digital Health Leadership</h3>
-                    <p class="text-gray-600" id="experience-1-text">Provide strategic leadership and guidance on digital health initiatives, ensuring the functional integration of technical areas for partners like WHO, CDC and USAID, working with local governments, ministries and actors across numerous countries.</p>
-                </div>
-                <div class="card p-6 rounded-xl shadow-md text-center bg-white">
-                    <h3 class="text-xl font-semibold text-gray-900 mb-2" id="experience-2-title">Digital Transformation</h3>
-                    <p class="text-gray-600" id="experience-2-text">Drive digital transformation initiatives by modernizing technological infrastructures, optimizing data flows, and implementing scalable solutions to improve public health service delivery.</p>
-                </div>
-                <div class="card p-6 rounded-xl shadow-md text-center bg-white">
-                    <h3 class="text-xl font-semibold text-gray-900 mb-2" id="experience-3-title">Project & Portfolio Management</h3>
-                    <p class="text-gray-600" id="experience-3-text">Manage and expand multi-million-dollar portfolios, implement agile principles, and ensure quality deliverables for strategic partners.</p>
-                </div>
-                <div class="card p-6 rounded-xl shadow-md text-center bg-white">
-                    <h3 class="text-xl font-semibold text-gray-900 mb-2" id="experience-4-title">Stakeholder Collaboration</h3>
-                    <p class="text-gray-600" id="experience-4-text">Excel at working with diverse strategic actors, including UN agencies, government officials, donors, and other key partners to achieve common goals.</p>
-                </div>
-                <div class="card p-6 rounded-xl shadow-md text-center bg-white">
-                    <h3 class="text-xl font-semibold text-gray-900 mb-2" id="experience-5-title">GGs, DPGs and Open Source</h3>
-                    <p class="text-gray-600" id="experience-5-text">Contribute to and advocate for Global Goods (GGs), Digital Public Goods (DPGs), and open-source software to promote collaborative development and technology sharing in the global health community. Check out the <a href="https://globalgoodsguidebook.org/" target="_blank" class="text-primary-500 underline">Global Good Guidebook</a> and the <a href="https://digitalpublicgoods.net/registry/" target="_blank" class="text-primary-500 underline">DPGA registry</a>.</p>
-                </div>
-                <div class="card p-6 rounded-xl shadow-md text-center bg-white">
-                    <h3 class="text-xl font-semibold text-gray-900 mb-2" id="experience-6-title">Global Health & LMICs</h3>
-                    <p class="text-gray-600" id="experience-6-text">Over two decades of experience in global health, delivering and implementing digital health projects and open-source solutions tailored to local needs, with a strong focus on capacity building and long-term sustainability across more than 30 countries, including 25 low- and middle-income countries (LMICs).</p>
-                </div>
-            </div>
-        </section>
+  <section class="section" id="experience" aria-labelledby="experience-title">
+    <div class="wrap">
+      <div class="section-head"><h2 id="experience-title" data-i18n="experienceTitle">Experience</h2></div>
+      <div class="grid-2">
+        <div class="item"><h3 data-i18n="experience1Title"></h3><p data-i18n="experience1Text"></p></div>
+        <div class="item"><h3 data-i18n="experience2Title"></h3><p data-i18n="experience2Text"></p></div>
+        <div class="item"><h3 data-i18n="experience3Title"></h3><p data-i18n="experience3Text"></p></div>
+        <div class="item"><h3 data-i18n="experience4Title"></h3><p data-i18n="experience4Text"></p></div>
+        <div class="item"><h3 data-i18n="experience5Title"></h3><p data-i18n="experience5Text"></p></div>
+        <div class="item"><h3 data-i18n="experience6Title"></h3><p data-i18n="experience6Text"></p></div>
+      </div>
+    </div>
+  </section>
 
-        <!-- Skills Section -->
-        <section id="skills" class="mb-16 md:mb-24">
-            <h2 class="text-3xl md:text-4xl font-bold text-center text-primary-500 mb-8 text-animation" style="animation-delay: 1.4s;">
-                <span id="skills-title">Skills</span>
-            </h2>
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 text-animation" style="animation-delay: 1.6s;">
-                <!-- Reordered Skills -->
-                <div class="card p-6 rounded-xl shadow-md text-center bg-primary-badge">
-                    <h3 class="text-xl font-semibold text-white mb-2" id="skill-1-title">Health Information Systems</h3>
-                    <p class="text-gray-200" id="skill-1-text">Architectural design, and implementation of HIS, referencing the <a href="https://www.ohie.org/" target="_blank" class="text-white underline">OpenHIE</a> framework to highlight the complexity of multiple components and registries.</p>
-                </div>
-                <div class="card p-6 rounded-xl shadow-md text-center bg-primary-badge">
-                    <h3 class="text-xl font-semibold text-white mb-2" id="skill-3-title">DPI</h3>
-                    <p class="text-gray-200" id="skill-3-text">Experienced in designing and implementing Digital Public Infrastructure (DPI) for <a href="https://vitalwave.com/case-study/digital-public-infrastructure-for-health/" target="_blank" class="text-white underline">Health</a> and <a href="https://vitalwave.com/article-presentation/dpi-for-agriculture/" target="_blank" class="text-white underline">Agriculture</a>, enhancing data and service delivery at scale.</p>
-                </div>
-                <div class="card p-6 rounded-xl shadow-md text-center bg-primary-badge">
-                    <h3 class="text-xl font-semibold text-white mb-2" id="skill-6-title">Standards</h3>
-                    <p class="text-gray-200" id="skill-6-text">Deep knowledge of interoperability standards, including <a href="https://www.hl7.org/fhir/" target="_blank" class="text-white underline"><b>HL7 FHIR</b></a>, the <a href="https://digitalpublicgoods.net/" target="_blank" class="text-white underline"><b>Digital Public Goods (DPG)</b> Standard</a>, <a href="https://www.ogc.org/" target="_blank" class="text-white underline"><b>Open Geospatial Consortium (OGC)</b></a> and <a href="https://www.iso.org/" target="_blank" class="text-white underline"><b>ISO</b></a> standards, to ensure seamless data exchange, interoperability and systems compatibility.</p>
-                </div>
-                <div class="card p-6 rounded-xl shadow-md text-center bg-primary-badge">
-                    <h3 class="text-xl font-semibold text-white mb-2" id="skill-4-title">Data Analytics</h3>
-                    <p class="text-gray-200" id="skill-4-text">Utilizing data to present KPIs and inform decisions using technologies like PowerAutomate, PowerBI, Superset, and others.</p>
-                </div>
-                <div class="card p-6 rounded-xl shadow-md text-center bg-primary-badge">
-                    <h3 class="text-xl font-semibold text-white mb-2" id="skill-5-title">AI/ML</h3>
-                    <p class="text-gray-200" id="skill-5-text">Experienced in data governance for AI/ML, which is crucial for the implementation of any model in Public Health.</p>
-                </div>
-                <div class="card p-6 rounded-xl shadow-md text-center bg-primary-badge">
-                    <h3 class="text-xl font-semibold text-white mb-2" id="skill-2-title">GIS</h3>
-                    <p class="text-gray-200" id="skill-2-text">Specialization in Geographic Information Systems (GIS) for public health surveillance and data analysis, aligned with the <a href="https://www.ogc.org/" target="_blank" class="text-white underline">Open Geospatial Consortium (OGC)</a>.</p>
-                </div>
-            </div>
-        </section>
+  <section class="section" id="skills" aria-labelledby="skills-title">
+    <div class="wrap">
+      <div class="section-head"><h2 id="skills-title" data-i18n="skillsTitle">Skills</h2></div>
+      <div class="rows">
+        <div class="row"><h3 data-i18n="skill1Title"></h3><p data-i18n="skill1Text"></p></div>
+        <div class="row"><h3 data-i18n="skill3Title"></h3><p data-i18n="skill3Text"></p></div>
+        <div class="row"><h3 data-i18n="skill6Title"></h3><p data-i18n="skill6Text"></p></div>
+        <div class="row"><h3 data-i18n="skill4Title"></h3><p data-i18n="skill4Text"></p></div>
+        <div class="row"><h3 data-i18n="skill5Title"></h3><p data-i18n="skill5Text"></p></div>
+        <div class="row"><h3 data-i18n="skill2Title"></h3><p data-i18n="skill2Text"></p></div>
+      </div>
+    </div>
+  </section>
 
-        <!-- Education & Certifications Section -->
-        <section id="education" class="mb-16 md:mb-24">
-            <h2 class="text-3xl md:text-4xl font-bold text-center text-primary-500 mb-8 text-animation" style="animation-delay: 1.8s;">
-                <span id="education-title">Education & Certifications</span>
-            </h2>
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 text-animation" style="animation-delay: 2.0s;">
-                <div class="card p-6 rounded-xl shadow-md text-center bg-white">
-                    <h3 class="text-xl font-semibold text-gray-900 mb-2" id="education-1-title">Master of Business Administration (MBA)</h3>
-                    <p class="text-gray-600" id="education-1-text">Master in Business Administration (1996-1997)</p>
-                </div>
-                <div class="card p-6 rounded-xl shadow-md text-center bg-white">
-                    <h3 class="text-xl font-semibold text-gray-900 mb-2" id="education-2-title">MS in Telecommunications</h3>
-                    <p class="text-gray-600" id="education-2-text">Master of Science in Telecommunications (2000-2001)</p>
-                </div>
-                <div class="card p-6 rounded-xl shadow-md text-center bg-white">
-                    <h3 class="text-xl font-semibold text-gray-900 mb-2" id="education-3-title">Prince2 Certified</h3>
-                    <p class="text-gray-600" id="education-3-text">Project Management certification focused on controlled project environments.</p>
-                </div>
-                <div class="card p-6 rounded-xl shadow-md text-center bg-white">
-                    <h3 class="text-xl font-semibold text-gray-900 mb-2" id="education-4-title">ITIL v3 Foundation</h3>
-                    <p class="text-gray-600" id="education-4-text">Certified in IT Service Management, promoting a standardized approach to IT services.</p>
-                </div>
-                <div class="card p-6 rounded-xl shadow-md text-center bg-white">
-                    <h3 class="text-xl font-semibold text-gray-900 mb-2" id="education-5-title">PMI Certifications</h3>
-                    <p class="text-gray-600" id="education-5-text">Project Management Institute certifications, including Healthcare Projects.</p>
-                </div>
-                <div class="card p-6 rounded-xl shadow-md text-center bg-white">
-                    <h3 class="text-xl font-semibold text-gray-900 mb-2" id="education-6-title">UN Certifications</h3>
-                    <p class="text-gray-600" id="education-6-text">Certified in various UN topics, including Cybersecurity Essentials, Ethics and Governance of AI for Health, and Harassment & Abuse of Authority.</p>
-                </div>
-            </div>
-        </section>
+  <section class="section" id="education" aria-labelledby="education-title">
+    <div class="wrap">
+      <div class="section-head"><h2 id="education-title" data-i18n="educationTitle">Education and certifications</h2></div>
+      <div class="rows">
+        <div class="row"><h3 data-i18n="education1Title"></h3><p data-i18n="education1Text"></p></div>
+        <div class="row"><h3 data-i18n="education2Title"></h3><p data-i18n="education2Text"></p></div>
+        <div class="row"><h3 data-i18n="education3Title"></h3><p data-i18n="education3Text"></p></div>
+        <div class="row"><h3 data-i18n="education4Title"></h3><p data-i18n="education4Text"></p></div>
+        <div class="row"><h3 data-i18n="education5Title"></h3><p data-i18n="education5Text"></p></div>
+        <div class="row"><h3 data-i18n="education6Title"></h3><p data-i18n="education6Text"></p></div>
+      </div>
+    </div>
+  </section>
 
-        <!-- Languages Section -->
-        <section id="languages" class="mb-16 md:mb-24">
-            <h2 class="text-3xl md:text-4xl font-bold text-center text-primary-500 mb-8 text-animation" style="animation-delay: 2.2s;">
-                <span id="languages-title">Languages</span>
-            </h2>
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 text-animation" style="animation-delay: 2.4s;">
-                <div class="card p-6 rounded-xl shadow-md text-center bg-primary-badge">
-                    <h3 class="text-xl font-semibold text-white mb-2 flex items-center justify-center space-x-2">
-                        <img src="https://flagcdn.com/us.svg" alt="USA Flag" class="w-6 h-6 rounded-full">
-                        <span id="language-1-title">English</span>
-                    </h3>
-                    <p class="text-gray-200" id="language-1-text">Mother tongue</p>
-                </div>
-                <div class="card p-6 rounded-xl shadow-md text-center bg-primary-badge">
-                    <h3 class="text-xl font-semibold text-white mb-2 flex items-center justify-center space-x-2">
-                        <img src="https://flagcdn.com/fr.svg" alt="France Flag" class="w-6 h-6 rounded-full">
-                        <span id="language-2-title">French</span>
-                    </h3>
-                    <p class="text-gray-200" id="language-2-text">Mother tongue</p>
-                </div>
-                <div class="card p-6 rounded-xl shadow-md text-center bg-primary-badge">
-                    <h3 class="text-xl font-semibold text-white mb-2 flex items-center justify-center space-x-2">
-                        <img src="https://flagcdn.com/de.svg" alt="Germany Flag" class="w-6 h-6 rounded-full">
-                        <span id="language-3-title">German</span>
-                    </h3>
-                    <p class="text-gray-200" id="language-3-text">Basic Knowledge</p>
-                </div>
-            </div>
-        </section>
+  <section class="section" id="languages" aria-labelledby="languages-title">
+    <div class="wrap">
+      <div class="section-head"><h2 id="languages-title" data-i18n="languagesTitle">Languages</h2></div>
+      <div class="languages">
+        <div><h3 data-i18n="language1Title"></h3><p data-i18n="language1Text"></p></div>
+        <div><h3 data-i18n="language2Title"></h3><p data-i18n="language2Text"></p></div>
+        <div><h3 data-i18n="language3Title"></h3><p data-i18n="language3Text"></p></div>
+      </div>
+    </div>
+  </section>
 
-        <!-- Interests Section -->
-        <section id="interests" class="mb-16 md:mb-24">
-            <h2 class="text-3xl md:text-4xl font-bold text-center text-primary-500 mb-8 text-animation" style="animation-delay: 0.9s;">
-                <span id="interests-title">Interests</span>
-            </h2>
-            <div class="card p-6 rounded-xl shadow-md text-center bg-white flex flex-col md:flex-row justify-center items-center md:space-x-8 space-y-4 md:space-y-0">
-                <div class="w-full md:w-1/2">
-                    <h3 class="text-xl font-semibold text-gray-900 mb-2" id="interests-text">When I'm not geeking out or digitalizing health...</h3>
-                    <p class="text-gray-600">
-                        <span id="tennis-text" class="text-hover-effect" data-initial-text="You can find me on the court, racquet in hand, ready for a game of tennis." data-hover-text="Game, Set, Match!">
-                            <span style="font-size:2.5em;">🎾</span>
-                        </span>
-                    </p>
-                </div>
-                <div class="w-full md:w-1/2">
-                    <p class="text-gray-600">
-                        <span id="motorbike-text" class="text-hover-effect" data-initial-text="I love the freedom of the open road on my touring motorbike." data-hover-text="Two wheels, endless roads.">
-                            <span style="font-size:2.5em;">🏍️</span>
-                        </span>
-                    </p>
-                </div>
-            </div>
-        </section>
+  <section class="contact" id="contact" aria-labelledby="contact-title">
+    <div class="wrap">
+      <h2 id="contact-title" data-i18n="contactTitle">Get in touch</h2>
+      <p data-i18n="contactText"></p>
+      <a class="email" href="mailto:philippe@veltsos.com">philippe@veltsos.com</a>
+      <div class="links">
+        <a href="https://linkedin.com/in/veltsos" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://github.com/pveltsos" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
+  </section>
+</main>
 
-        <!-- Contact Section -->
-        <section id="contact" class="text-center text-animation" style="animation-delay: 2.6s;">
-            <h2 class="text-3xl md:text-4xl font-bold text-primary-500 mb-8" id="contact-title">Get In Touch</h2>
-            <p class="text-lg text-gray-600 max-w-xl mx-auto mb-8" id="contact-text">I am always open to new opportunities and collaborations. Feel free to reach out to me via email or connect with me on social media.</p>
-            <div class="flex flex-col sm:flex-row justify-center items-center space-y-4 sm:space-y-0 sm:space-x-4">
-                <a href="mailto:philippe@veltsos.com" class="contact-icon bg-primary-500 text-white px-8 py-3 rounded-full text-lg font-semibold shadow-lg hover:bg-primary-600 transition-colors">
-                    <span id="email-btn">Send me an Email</span>
-                </a>
-                <a href="https://linkedin.com/in/veltsos" target="_blank" aria-label="LinkedIn" class="contact-icon text-gray-700 hover:text-primary-500 transition-colors">
-                    <svg class="w-8 h-8" fill="currentColor" viewBox="0 0 24 24">
-                        <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.766s.784-1.767 1.75-1.767 1.75.79 1.75 1.767-.783 1.766-1.75 1.766zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/>
-                    </svg>
-                </a>
-                <a href="https://github.com/pveltsos" target="_blank" aria-label="GitHub" class="contact-icon text-gray-700 hover:text-primary-500 transition-colors">
-                    <svg class="w-8 h-8" fill="currentColor" viewBox="0 0 24 24">
-                        <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.809 1.305 3.493.998.108-.77.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.118-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.008-.404 1.025.005 2.051.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.802.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
-                    </svg>
-                </a>
-            </div>
-        </section>
-
-    </main>
-
-    <!-- Footer -->
-    <footer class="bg-white p-6 md:p-8 text-center text-gray-500 text-sm">
-        <p class="mb-2">&copy; 2026 <span id="footer-name">Philippe Veltsos</span>. <span id="all-rights">All rights reserved.</span></p>
-    </footer>
+<footer>
+  <div class="wrap">&copy; 2026 Philippe Veltsos. <span data-i18n="allRights">All rights reserved.</span></div>
+</footer>
 
 <script>
-    const translations = {
-        en: {
-            name: "Philippe Veltsos",
-            langText: "Français",
-            navAbout: "About Me",
-            navInterests: "Interests",
-            navExperience: "Experience",
-            navSkills: "Skills",
-            navEducation: "Education",
-            navLanguages: "Languages",
-            navContact: "Contact me",
-            hello: "Hello, I'm",
-            bio: "Driving Impact through digital transformation and innovation.",
-            aboutTitle: "About Me",
-            aboutP1: "I am a dedicated solutionist and digital technologies enthusiast, passionate about leveraging technology to create positive and lasting impacts. With over two decades of experience leading digital health initiatives for partners like the <b>WHO, CDC, Ministries of Health, other UN agencies, NGOs and IGOs</b>, I specialize in the <b>architecture, design, and implementation of Health Information Systems (HIS)</b>, with a focus on open-source solutions, <b>data analytics</b>, and building sustainable <b>Digital Public Infrastructure (DPI)</b>.",
-            interestsTitle: "Interests",
-            interestsText: "When I'm not geeking out or digitalizing health...",
-            tennisInitialText: "You can find me on the court, racquet in hand, ready for a game of tennis.",
-            tennisEmoji: "🎾",
-            tennisHover: "Game, Set, Match!",
-            motorbikeInitialText: "I love the freedom of the open road on my touring motorbike.",
-            motorbikeEmoji: "🏍️",
-            motorbikeHover: "Two wheels, endless roads.",
-            experienceTitle: "Experience",
-            experience1Title: "Digital Health Leadership",
-            experience1Text: "Provide strategic leadership and guidance on digital health initiatives, ensuring the functional integration of technical areas for partners like WHO, CDC and USAID, working with local governments, ministries and actors across numerous countries.",
-            experience2Title: "Digital Transformation",
-            experience2Text: "Drive digital transformation initiatives by modernizing technological infrastructures, optimizing data flows, and implementing scalable solutions to improve public health service delivery.",
-            experience3Title: "Project & Portfolio Management",
-            experience3Text: "Manage and expand multi-million-dollar portfolios, implement agile principles, and ensure quality deliverables for strategic partners.",
-            experience4Title: "Stakeholder Collaboration",
-            experience4Text: "Excel at working with diverse strategic actors, including UN agencies, government officials, donors, and other key partners to achieve common goals.",
-            experience5Title: "GGs, DPGs and Open Source",
-            experience5Text: "Contribute to and advocate for Global Goods (GGs), Digital Public Goods (DPGs), and open-source software to promote collaborative development and technology sharing in the global health community. Check out the <a href='https://globalgoodsguidebook.org/' target='_blank' class='text-primary-500 underline'>Global Goods Guidebook</a> and the <a href='https://digitalpublicgoods.net/registry/' target='_blank' class='text-primary-500 underline'>DPGA registry</a>.",
-            experience6Title: "Global Health & LMICs",
-            experience6Text: "Over two decades of experience in global health, delivering and implementing digital health projects and open-source solutions tailored to local needs, with a strong focus on capacity building and long-term sustainability across more than 30 countries, including 25 low- and middle-income countries (LMICs).",
-            skillsTitle: "Skills",
-            skill1Title: "Health Information Systems",
-            skill1Text: "Architectural design, and implementation of HIS, referencing the <a href='https://www.ohie.org/' target='_blank' class='text-white underline'>OpenHIE</a> framework to highlight the complexity of multiple components and registries.",
-            skill2Title: "GIS",
-            skill2Text: "Specialization in Geographic Information Systems (GIS) for public health surveillance and data analysis, aligned with the <a href='https://www.ogc.org/' target='_blank' class='text-white underline'>Open Geospatial Consortium (OGC)</a>.",
-            skill3Title: "DPI",
-            skill3Text: "Experienced in designing and implementing Digital Public Infrastructure (DPI) for <a href='https://vitalwave.com/case-study/digital-public-infrastructure-for-health/' target='_blank' class='text-white underline'>Health</a> and <a href='https://vitalwave.com/article-presentation/dpi-for-agriculture/' target='_blank' class='text-white underline'>Agriculture</a>, enhancing data and service delivery at scale.",
-            skill4Title: "Data Analytics",
-            skill4Text: "Utilizing data to present KPIs and inform decisions using technologies like PowerAutomate, PowerBI, Superset, and others.",
-            skill5Title: "AI/ML",
-            skill5Text: "Experienced in data governance for AI/ML, which is crucial for the implementation of any model in Public Health.",
-            skill6Title: "Standards",
-            skill6Text: "Deep knowledge of interoperability standards, including <a href='https://www.hl7.org/fhir/' target='_blank' class='text-white underline'><b>HL7 FHIR</b></a>, the <a href='https://digitalpublicgoods.net/' target='_blank' class='text-white underline'><b>Digital Public Goods (DPG)</b> Standard</a>, <a href='https://www.ogc.org/' target='_blank' class='text-white underline'><b>Open Geospatial Consortium (OGC)</b></a> and <a href='https://www.iso.org/' target='_blank' class='text-white underline'><b>ISO</b></a> standards, to ensure seamless data exchange, interoperability and systems compatibility.",
-            educationTitle: "Education & Certifications",
-            education1Title: "Master of Business Administration (MBA)",
-            education1Text: "Master in Business Administration (1996-1997)",
-            education2Title: "MS in Telecommunications",
-            education2Text: "Master of Science in Telecommunications (2000-2001)",
-            education3Title: "Prince2 Certified",
-            education3Text: "Project Management certification focused on controlled project environments.",
-            education4Title: "ITIL v3 Foundation",
-            education4Text: "Certified in IT Service Management, promoting a standardized approach to IT services.",
-            education5Title: "PMI Certifications",
-            education5Text: "Project Management Institute certifications, including Healthcare Projects.",
-            education6Title: "UN Certifications",
-            education6Text: "Certified in various UN topics, including Cybersecurity Essentials, Ethics and Governance of AI for Health, and Harassment & Abuse of Authority.",
-            languagesTitle: "Languages",
-            language1Title: "English",
-            language1Text: "Mother tongue",
-            language2Title: "French",
-            language2Text: "Mother tongue",
-            language3Title: "German",
-            language3Text: "Basic Knowledge",
-            contactTitle: "Get In Touch",
-            contactText: "I am always open to new opportunities and collaborations. Feel free to reach out to me via email or connect with me on social media.",
-            emailBtn: "Send me an Email",
-            footerName: "Philippe Veltsos",
-            allRights: "All rights reserved."
-        },
-        fr: {
-            name: "Philippe Veltsos",
-            langText: "English",
-            navAbout: "À propos de moi",
-            navExperience: "Expérience",
-            navSkills: "Compétences",
-            navEducation: "Formation",
-            navLanguages: "Langues",
-            navInterests: "Intérêts",
-            navContact: "Me contacter",
-            hello: "Bonjour, je suis",
-            bio: "Impacter le monde grâce à la transformation numérique et à l'innovation.",
-            aboutTitle: "À propos de moi",
-            aboutP1: "Je suis un solutioniste dévoué et un passionné des technologies numériques, désireux d'exploiter la technologie pour créer des impacts positifs et durables. Avec plus de deux décennies d'expérience à la tête d'initiatives de santé numérique pour des partenaires comme le <b>l'OMS, le CDC et les autres agences des Nations Unies, les Ministères de la Santé et les ONGs</b>, je me spécialise dans l'<b>architecture, la conception et la mise en œuvre de systèmes d'information sur la santé (SIS)</b>, en mettant l'accent sur les solutions open-source, l'<b>analyse de données</b> et la construction d'<b>infrastructures publiques numériques (DPI/IPN)</b> durables.",
-            interestsTitle: "Intérêts",
-            interestsText: "Quand je ne numérise pas la santé ou je ne suis pas derrière mon ordi...",
-            tennisInitialText: "Vous pouvez me trouver sur le court, raquette en main, prêt pour une partie de tennis.",
-            tennisEmoji: "🎾",
-            tennisHover: "Jeu, Set, Match!",
-            motorbikeInitialText: "J'adore la liberté de la route ouverte sur ma moto.",
-            motorbikeEmoji: "🏍️",
-            motorbikeHover: "Deux roues, des routes sans fin.",
-            experienceTitle: "Expérience",
-            experience1Title: "Leadership en santé numérique",
-            experience1Text: "Fournir un leadership stratégique et des conseils sur les initiatives de santé numérique, en assurant l'intégration fonctionnelle des domaines techniques pour des partenaires tels que l'OMS, le CDC et l'USAID, en collaboration avec les gouvernements locaux, les ministères et les acteurs de nombreux pays.",
-            experience2Title: "Transformation numérique",
-            experience2Text: "Diriger des initiatives de transformation numérique en modernisant les infrastructures technologiques, en optimisant les flux de données et en mettant en œuvre des solutions évolutives pour améliorer la prestation de services de santé publique.",
-            experience3Title: "Gestion de projets et de portefeuilles",
-            experience3Text: "Gérer et développer des portefeuilles de plusieurs millions de dollars, mettre en œuvre des principes agiles et garantir des livrables de qualité pour les partenaires stratégiques.",
-            experience4Title: "Collaboration avec les parties prenantes",
-            experience4Text: "Exceller dans la collaboration avec divers acteurs stratégiques, y compris les agences des Nations Unies, les responsables gouvernementaux, les donateurs et d'autres partenaires clés pour atteindre des objectifs communs.",
-            experience5Title: "GGs, DPGs et Open Source",
-            experience5Text: "Contribuer à et défendre les Biens Numériques Publics Mondiaux (GGs), les Biens Publics Numériques (DPGs) et les logiciels open source pour promouvoir le développement collaboratif et le partage de technologies dans la communauté de la santé mondiale. Découvrez le <a href='https://globalgoodsguidebook.org/' target='_blank' class='text-primary-500 underline'>Guide des Biens Numériques Mondiaux</a> et le <a href='https://digitalpublicgoods.net/registry/' target='_blank' class='text-primary-500 underline'>registre DPGA</a>.",
-            experience6Title: "Santé mondiale et PRFI",
-            experience6Text: "Plus de deux décennies d'expérience en santé mondiale, livrant et mettant en œuvre des projets de santé numérique et des solutions open source adaptés aux besoins locaux, avec un fort accent sur le renforcement des capacités et la durabilité à long terme dans plus de 30 pays, dont 25 pays à revenu faible ou intermédiaire (PRFI).",
-            skillsTitle: "Compétences",
-            skill1Title: "Systèmes d'information sur la santé",
-            skill1Text: "Conception architecturale et mise en œuvre de SIS, en se référant au cadre <a href='https://www.ohie.org/' target='_blank' class='text-white underline'>OpenHIE</a> pour souligner la complexité de multiples composants et registres.",
-            skill2Title: "SIG",
-            skill2Text: "Spécialisation dans les Systèmes d'Information Géographique (SIG) pour la surveillance de la santé publique et l'analyse de données, alignée sur le <a href='https://www.ogc.org/' target='_blank' class='text-white underline'>Open Geospatial Consortium (OGC)</a>.",
-            skill3Title: "DPI/IPN",
-            skill3Text: "Expérimenté dans la conception et la mise en œuvre d'Infrastructures Publiques Numériques (IPN) pour la <a href='https://vitalwave.com/case-study/digital-public-infrastructure-for-health/' target='_blank' class='text-white underline'>Santé</a> et l'<a href='https://vitalwave.com/article-presentation/dpi-for-agriculture/' target='_blank' class='text-white underline'>Agriculture</a>, améliorant la prestation de données et de services à grande échelle.",
-            skill4Title: "Analyse de données",
-            skill4Text: "Utilisation des données pour présenter des indicateurs de performance clés (KPI) et éclairer les décisions à l'aide de technologies telles que PowerAutomate, PowerBI, Superset, et autres.",
-            skill5Title: "IA/ML",
-            skill5Text: "Expérimenté en gouvernance des données pour l'IA/ML, ce qui est crucial pour la mise en œuvre de tout modèle en santé publique.",
-            skill6Title: "Normes",
-            skill6Text: "Connaissance approfondie des normes d'interopérabilité, y compris <a href='https://www.hl7.org/fhir/' target='_blank' class='text-white underline'><b>HL7 FHIR</b></a>, la <a href='https://digitalpublicgoods.net/' target='_blank' class='text-white underline'><b>Norme sur les Biens Publics Numériques (DPG)</b></a>, le <a href='https://www.ogc.org/' target='_blank' class='text-white underline'><b>Open Geospatial Consortium (OGC)</b></a> et les normes <a href='https://www.iso.org/' target='_blank' class='text-white underline'><b>ISO</b></a>, pour garantir un échange de données, une interopérabilité et une compatibilité des systèmes transparents.",
-            educationTitle: "Formation & Certifications",
-            education1Title: "Master en Administration des Affaires (MBA)",
-            education1Text: "Master en administration des affaires (1996-1997)",
-            education2Title: "MS en Télécommunications",
-            education2Text: "Master of Science en télécommunications (2000-2001)",
-            education3Title: "Certifié Prince2",
-            education3Text: "Certification en gestion de projet axée sur les environnements de projet contrôlés.",
-            education4Title: "ITIL v3 Fondation",
-            education4Text: "Certifié en gestion des services informatiques, promouvant une approche standardisée des services informatiques.",
-            education5Title: "Certifications PMI",
-            education5Text: "Certifications du Project Management Institute, y compris les projets de santé.",
-            education6Title: "Certifications UN",
-            education6Text: "Certifié sur divers sujets de l'ONU, y compris les essentiels de la cybersécurité, l'éthique et la gouvernance de l'IA pour la santé, et le harcèlement et l'abus d'autorité.",
-            languagesTitle: "Langues",
-            language1Title: "Anglais",
-            language1Text: "Langue maternelle",
-            language2Title: "Français",
-            language2Text: "Langue maternelle",
-            language3Title: "Allemand",
-            language3Text: "Connaissances de base",
-            contactTitle: "Me contacter",
-            contactText: "Je suis toujours ouvert à de nouvelles opportunités et collaborations. N'hésitez pas à me contacter par email ou à vous connecter avec moi sur les réseaux sociaux.",
-            emailBtn: "M'envoyer un email",
-            footerName: "Philippe Veltsos",
-            allRights: "Tous droits réservés."
-        }
-    };
+const t = {
+  en: {
+    langSwitch: "Français",
+    skip: "Skip to content",
+    navAbout: "About", navExperience: "Experience", navSkills: "Skills", navEducation: "Education", navContact: "Contact",
+    statement: "Driving impact through digital transformation and innovation.",
+    summary: "Digital health and Digital Public Infrastructure leader, with more than 20 years of work across 30+ countries.",
+    emailBtn: "Email me",
+    aboutTitle: "About",
+    aboutP1: "I am a dedicated solutionist and digital technologies enthusiast, passionate about leveraging technology to create positive and lasting impact. With over two decades of experience leading digital health initiatives for partners like the <b>WHO, CDC, Ministries of Health, other UN agencies, NGOs and IGOs</b>, I specialize in the <b>architecture, design and implementation of Health Information Systems (HIS)</b>, with a focus on open-source solutions, <b>data analytics</b> and building sustainable <b>Digital Public Infrastructure (DPI)</b>.",
+    experienceTitle: "Experience",
+    experience1Title: "Digital health leadership",
+    experience1Text: "Provide strategic leadership and guidance on digital health initiatives, ensuring the functional integration of technical areas for partners like WHO, CDC and USAID, working with local governments, ministries and actors across numerous countries.",
+    experience2Title: "Digital transformation",
+    experience2Text: "Drive digital transformation initiatives by modernizing technological infrastructures, optimizing data flows and implementing scalable solutions to improve public health service delivery.",
+    experience3Title: "Project and portfolio management",
+    experience3Text: "Manage and expand multi-million-dollar portfolios, implement agile principles and ensure quality deliverables for strategic partners.",
+    experience4Title: "Stakeholder collaboration",
+    experience4Text: "Work with diverse strategic actors, including UN agencies, government officials, donors and other key partners, to achieve common goals.",
+    experience5Title: "Global Goods, DPGs and open source",
+    experience5Text: "Contribute to and advocate for Global Goods (GGs), Digital Public Goods (DPGs) and open-source software to promote collaborative development and technology sharing in global health. See the <a href='https://globalgoodsguidebook.org/' target='_blank' rel='noopener'>Global Goods Guidebook</a> and the <a href='https://digitalpublicgoods.net/registry/' target='_blank' rel='noopener'>DPGA registry</a>.",
+    experience6Title: "Global health and LMICs",
+    experience6Text: "Over two decades in global health, delivering digital health projects and open-source solutions tailored to local needs, with a strong focus on capacity building and long-term sustainability across more than 30 countries, including 25 low- and middle-income countries (LMICs).",
+    skillsTitle: "Skills",
+    skill1Title: "Health Information Systems",
+    skill1Text: "Architecture, design and implementation of HIS, referencing the <a href='https://www.ohie.org/' target='_blank' rel='noopener'>OpenHIE</a> framework and its many components and registries.",
+    skill3Title: "Digital Public Infrastructure",
+    skill3Text: "Designing and implementing DPI for <a href='https://vitalwave.com/case-study/digital-public-infrastructure-for-health/' target='_blank' rel='noopener'>health</a> and <a href='https://vitalwave.com/article-presentation/dpi-for-agriculture/' target='_blank' rel='noopener'>agriculture</a>, improving data and service delivery at scale.",
+    skill6Title: "Standards",
+    skill6Text: "Interoperability standards including <a href='https://www.hl7.org/fhir/' target='_blank' rel='noopener'>HL7 FHIR</a>, the <a href='https://digitalpublicgoods.net/' target='_blank' rel='noopener'>Digital Public Goods Standard</a>, <a href='https://www.ogc.org/' target='_blank' rel='noopener'>OGC</a> and <a href='https://www.iso.org/' target='_blank' rel='noopener'>ISO</a>, for seamless data exchange and systems compatibility.",
+    skill4Title: "Data analytics",
+    skill4Text: "Using data to present KPIs and inform decisions with tools like Power Automate, Power BI and Superset.",
+    skill5Title: "AI and machine learning",
+    skill5Text: "Data governance for AI/ML, essential to implementing any model in public health.",
+    skill2Title: "GIS",
+    skill2Text: "Geographic Information Systems for public health surveillance and data analysis, aligned with the <a href='https://www.ogc.org/' target='_blank' rel='noopener'>Open Geospatial Consortium</a>.",
+    educationTitle: "Education and certifications",
+    education1Title: "Master of Business Administration (MBA)", education1Text: "1996–1997",
+    education2Title: "MS in Telecommunications", education2Text: "2000–2001",
+    education3Title: "PRINCE2", education3Text: "Project management certification focused on controlled project environments.",
+    education4Title: "ITIL v3 Foundation", education4Text: "IT service management, promoting a standardized approach to IT services.",
+    education5Title: "PMI certifications", education5Text: "Project Management Institute certifications, including healthcare projects.",
+    education6Title: "UN certifications", education6Text: "Cybersecurity essentials, ethics and governance of AI for health, and harassment and abuse of authority.",
+    languagesTitle: "Languages",
+    language1Title: "English", language1Text: "Mother tongue",
+    language2Title: "French", language2Text: "Mother tongue",
+    language3Title: "German", language3Text: "Basic knowledge",
+    contactTitle: "Get in touch",
+    contactText: "I am always open to new opportunities and collaborations. Email me or connect on LinkedIn.",
+    allRights: "All rights reserved."
+  },
+  fr: {
+    langSwitch: "English",
+    skip: "Aller au contenu",
+    navAbout: "À propos", navExperience: "Expérience", navSkills: "Compétences", navEducation: "Formation", navContact: "Contact",
+    statement: "Impacter le monde grâce à la transformation numérique et à l'innovation.",
+    summary: "Leader en santé numérique et en infrastructures publiques numériques, avec plus de 20 ans d'expérience dans plus de 30 pays.",
+    emailBtn: "M'écrire",
+    aboutTitle: "À propos",
+    aboutP1: "Je suis un solutionniste dévoué et un passionné des technologies numériques, désireux d'exploiter la technologie pour créer des impacts positifs et durables. Avec plus de deux décennies d'expérience à la tête d'initiatives de santé numérique pour des partenaires comme <b>l'OMS, le CDC, les autres agences des Nations Unies, les ministères de la Santé et les ONG</b>, je me spécialise dans l'<b>architecture, la conception et la mise en œuvre de systèmes d'information sanitaire (SIS)</b>, en mettant l'accent sur les solutions open source, l'<b>analyse de données</b> et la construction d'<b>infrastructures publiques numériques (DPI/IPN)</b> durables.",
+    experienceTitle: "Expérience",
+    experience1Title: "Leadership en santé numérique",
+    experience1Text: "Fournir un leadership stratégique et des conseils sur les initiatives de santé numérique, en assurant l'intégration fonctionnelle des domaines techniques pour des partenaires tels que l'OMS, le CDC et l'USAID, en collaboration avec les gouvernements locaux, les ministères et les acteurs de nombreux pays.",
+    experience2Title: "Transformation numérique",
+    experience2Text: "Diriger des initiatives de transformation numérique en modernisant les infrastructures technologiques, en optimisant les flux de données et en mettant en œuvre des solutions évolutives pour améliorer la prestation des services de santé publique.",
+    experience3Title: "Gestion de projets et de portefeuilles",
+    experience3Text: "Gérer et développer des portefeuilles de plusieurs millions de dollars, appliquer des principes agiles et garantir des livrables de qualité pour les partenaires stratégiques.",
+    experience4Title: "Collaboration avec les parties prenantes",
+    experience4Text: "Travailler avec des acteurs stratégiques variés, dont les agences des Nations Unies, les responsables gouvernementaux, les bailleurs et d'autres partenaires clés, pour atteindre des objectifs communs.",
+    experience5Title: "Biens mondiaux, DPG et open source",
+    experience5Text: "Contribuer aux Biens Numériques Mondiaux (GG), aux Biens Publics Numériques (DPG) et aux logiciels open source, et les promouvoir, pour favoriser le développement collaboratif et le partage de technologies en santé mondiale. Voir le <a href='https://globalgoodsguidebook.org/' target='_blank' rel='noopener'>Global Goods Guidebook</a> et le <a href='https://digitalpublicgoods.net/registry/' target='_blank' rel='noopener'>registre DPGA</a>.",
+    experience6Title: "Santé mondiale et PRFI",
+    experience6Text: "Plus de deux décennies en santé mondiale, à livrer des projets de santé numérique et des solutions open source adaptés aux besoins locaux, avec un fort accent sur le renforcement des capacités et la durabilité dans plus de 30 pays, dont 25 pays à revenu faible ou intermédiaire (PRFI).",
+    skillsTitle: "Compétences",
+    skill1Title: "Systèmes d'information sanitaire",
+    skill1Text: "Architecture, conception et mise en œuvre de SIS, en référence au cadre <a href='https://www.ohie.org/' target='_blank' rel='noopener'>OpenHIE</a> et à ses nombreux composants et registres.",
+    skill3Title: "Infrastructures publiques numériques",
+    skill3Text: "Conception et mise en œuvre d'IPN pour la <a href='https://vitalwave.com/case-study/digital-public-infrastructure-for-health/' target='_blank' rel='noopener'>santé</a> et l'<a href='https://vitalwave.com/article-presentation/dpi-for-agriculture/' target='_blank' rel='noopener'>agriculture</a>, pour améliorer les données et les services à grande échelle.",
+    skill6Title: "Normes",
+    skill6Text: "Normes d'interopérabilité dont <a href='https://www.hl7.org/fhir/' target='_blank' rel='noopener'>HL7 FHIR</a>, la <a href='https://digitalpublicgoods.net/' target='_blank' rel='noopener'>norme des Biens Publics Numériques</a>, l'<a href='https://www.ogc.org/' target='_blank' rel='noopener'>OGC</a> et l'<a href='https://www.iso.org/' target='_blank' rel='noopener'>ISO</a>, pour un échange de données et une compatibilité des systèmes sans faille.",
+    skill4Title: "Analyse de données",
+    skill4Text: "Utiliser les données pour présenter des indicateurs clés et éclairer les décisions avec des outils comme Power Automate, Power BI et Superset.",
+    skill5Title: "IA et apprentissage automatique",
+    skill5Text: "Gouvernance des données pour l'IA/ML, essentielle à la mise en œuvre de tout modèle en santé publique.",
+    skill2Title: "SIG",
+    skill2Text: "Systèmes d'information géographique pour la surveillance en santé publique et l'analyse de données, alignés sur l'<a href='https://www.ogc.org/' target='_blank' rel='noopener'>Open Geospatial Consortium</a>.",
+    educationTitle: "Formation et certifications",
+    education1Title: "Master en administration des affaires (MBA)", education1Text: "1996–1997",
+    education2Title: "MS en télécommunications", education2Text: "2000–2001",
+    education3Title: "PRINCE2", education3Text: "Certification en gestion de projet axée sur les environnements de projet contrôlés.",
+    education4Title: "ITIL v3 Foundation", education4Text: "Gestion des services informatiques, selon une approche standardisée.",
+    education5Title: "Certifications PMI", education5Text: "Certifications du Project Management Institute, dont les projets de santé.",
+    education6Title: "Certifications ONU", education6Text: "Essentiels de la cybersécurité, éthique et gouvernance de l'IA pour la santé, et harcèlement et abus d'autorité.",
+    languagesTitle: "Langues",
+    language1Title: "Anglais", language1Text: "Langue maternelle",
+    language2Title: "Français", language2Text: "Langue maternelle",
+    language3Title: "Allemand", language3Text: "Connaissances de base",
+    contactTitle: "Me contacter",
+    contactText: "Je suis toujours ouvert à de nouvelles opportunités et collaborations. Écrivez-moi ou retrouvez-moi sur LinkedIn.",
+    allRights: "Tous droits réservés."
+  }
+};
 
-    let currentLang = 'en';
+const button = document.getElementById('lang');
+let lang = localStorage.getItem('lang') ||
+  ((navigator.language || '').toLowerCase().startsWith('fr') ? 'fr' : 'en');
 
-    function updateContent() {
-        const lang = translations[currentLang];
-        document.getElementById('name').textContent = lang.name;
-        document.getElementById('lang-text').textContent = lang.langText;
-        document.getElementById('mobile-lang-text').textContent = lang.langText;
-        document.getElementById('nav-about').textContent = lang.navAbout;
-        // document.getElementById('nav-interests').textContent = lang.navInterests;
-        document.getElementById('mobile-nav-about').textContent = lang.navAbout;
-        // document.getElementById('mobile-nav-interests').textContent = lang.navInterests;
-        document.getElementById('nav-experience').textContent = lang.navExperience;
-        document.getElementById('mobile-nav-experience').textContent = lang.navExperience;
-        document.getElementById('nav-skills').textContent = lang.navSkills;
-        document.getElementById('mobile-nav-skills').textContent = lang.navSkills;
-        document.getElementById('nav-education').textContent = lang.navEducation;
-        document.getElementById('mobile-nav-education').textContent = lang.navEducation;
-        document.getElementById('nav-languages').textContent = lang.navLanguages;
-        document.getElementById('mobile-nav-languages').textContent = lang.navLanguages;
-        document.getElementById('nav-contact').textContent = lang.navContact;
-        document.getElementById('mobile-nav-contact').textContent = lang.navContact;
-        document.getElementById('hello').textContent = lang.hello;
-        document.getElementById('bio').textContent = lang.bio;
-        document.getElementById('about-title').textContent = lang.aboutTitle;
-        document.getElementById('about-p1').innerHTML = lang.aboutP1;
-        document.getElementById('interests-title').textContent = lang.interestsTitle;
-        document.getElementById('interests-text').textContent = lang.interestsText;
-        document.getElementById('experience-title').textContent = lang.experienceTitle;
-        document.getElementById('experience-1-title').textContent = lang.experience1Title;
-        document.getElementById('experience-1-text').textContent = lang.experience1Text;
-        document.getElementById('experience-2-title').textContent = lang.experience2Title;
-        document.getElementById('experience-2-text').textContent = lang.experience2Text;
-        document.getElementById('experience-3-title').textContent = lang.experience3Title;
-        document.getElementById('experience-3-text').textContent = lang.experience3Text;
-        document.getElementById('experience-4-title').textContent = lang.experience4Title;
-        document.getElementById('experience-4-text').textContent = lang.experience4Text;
-        document.getElementById('experience-5-title').textContent = lang.experience5Title;
-        document.getElementById('experience-5-text').innerHTML = lang.experience5Text;
-        document.getElementById('experience-6-title').textContent = lang.experience6Title;
-        document.getElementById('experience-6-text').textContent = lang.experience6Text;
-        document.getElementById('skills-title').textContent = lang.skillsTitle;
-        document.getElementById('skill-1-title').textContent = lang.skill1Title;
-        document.getElementById('skill-1-text').innerHTML = lang.skill1Text;
-        document.getElementById('skill-2-title').textContent = lang.skill2Title;
-        document.getElementById('skill-2-text').innerHTML = lang.skill2Text;
-        document.getElementById('skill-3-title').textContent = lang.skill3Title;
-        document.getElementById('skill-3-text').innerHTML = lang.skill3Text;
-        document.getElementById('skill-4-title').textContent = lang.skill4Title;
-        document.getElementById('skill-4-text').textContent = lang.skill4Text;
-        document.getElementById('skill-5-title').textContent = lang.skill5Title;
-        document.getElementById('skill-5-text').textContent = lang.skill5Text;
-        document.getElementById('skill-6-title').textContent = lang.skill6Title;
-        document.getElementById('skill-6-text').innerHTML = lang.skill6Text;
-        document.getElementById('education-title').textContent = lang.educationTitle;
-        document.getElementById('education-1-title').textContent = lang.education1Title;
-        document.getElementById('education-1-text').textContent = lang.education1Text;
-        document.getElementById('education-2-title').textContent = lang.education2Title;
-        document.getElementById('education-2-text').textContent = lang.education2Text;
-        document.getElementById('education-3-title').textContent = lang.education3Title;
-        document.getElementById('education-3-text').textContent = lang.education3Text;
-        document.getElementById('education-4-title').textContent = lang.education4Title;
-        document.getElementById('education-4-text').textContent = lang.education4Text;
-        document.getElementById('education-5-title').textContent = lang.education5Title;
-        document.getElementById('education-5-text').textContent = lang.education5Text;
-        document.getElementById('education-6-title').textContent = lang.education6Title;
-        document.getElementById('education-6-text').textContent = lang.education6Text;
-        document.getElementById('languages-title').textContent = lang.languagesTitle;
-        document.getElementById('language-1-title').textContent = lang.language1Title;
-        document.getElementById('language-1-text').textContent = lang.language1Text;
-        document.getElementById('language-2-title').textContent = lang.language2Title;
-        document.getElementById('language-2-text').textContent = lang.language2Text;
-        document.getElementById('language-3-title').textContent = lang.language3Title;
-        document.getElementById('language-3-text').textContent = lang.language3Text;
-        document.getElementById('contact-title').textContent = lang.contactTitle;
-        document.getElementById('contact-text').textContent = lang.contactText;
-        document.getElementById('email-btn').textContent = lang.emailBtn;
-        document.getElementById('footer-name').textContent = lang.footerName;
-        document.getElementById('all-rights').textContent = lang.allRights;
-    }
+function render() {
+  const d = t[lang];
+  document.documentElement.lang = lang;
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    const v = d[el.dataset.i18n];
+    if (v !== undefined) el.innerHTML = v;
+  });
+  button.textContent = d.langSwitch;
+  button.lang = lang === 'en' ? 'fr' : 'en';
+}
 
-    document.addEventListener('DOMContentLoaded', () => {
-        // Initial content load
-        updateContent();
+button.addEventListener('click', () => {
+  lang = lang === 'en' ? 'fr' : 'en';
+  localStorage.setItem('lang', lang);
+  render();
+});
 
-        // Get the elements
-        const langSwitcher = document.getElementById('lang-switcher');
-        const mobileLangSwitcher = document.getElementById('mobile-lang-switcher');
-        const menuButton = document.getElementById('menu-button');
-        const mobileMenu = document.getElementById('mobile-menu');
-        const interestsSpans = document.querySelectorAll('.text-hover-effect');
-
-        function toggleMenu() {
-            mobileMenu.classList.toggle('hidden');
-        }
-
-        function switchLanguage() {
-            currentLang = currentLang === 'en' ? 'fr' : 'en';
-            updateContent();
-        }
-
-        // Add event listeners only after the DOM is ready
-        if (menuButton) {
-            menuButton.addEventListener('click', toggleMenu);
-        }
-        if (langSwitcher) {
-            langSwitcher.addEventListener('click', switchLanguage);
-        }
-        if (mobileLangSwitcher) {
-            mobileLangSwitcher.addEventListener('click', switchLanguage);
-        }
-
-        // Hide mobile menu when a link is clicked
-        if (mobileMenu) {
-            mobileMenu.addEventListener('click', (event) => {
-                if (event.target.tagName === 'A') {
-                    toggleMenu();
-                }
-            });
-        }
-
-        // Handle hover text effect using data attributes
-        interestsSpans.forEach(span => {
-            const initialText = span.getAttribute('data-initial-text');
-            const hoverText = span.getAttribute('data-hover-text');
-            const childSpan = span.querySelector('span');
-            
-            span.addEventListener('mouseenter', () => {
-                childSpan.textContent = hoverText;
-                childSpan.style.fontSize = '14px';
-                childSpan.style.fontWeight = 'bold';
-            });
-
-            span.addEventListener('mouseleave', () => {
-                childSpan.textContent = initialText;
-                childSpan.style.fontSize = '14px';
-                childSpan.style.fontWeight = 'normal';
-            });
-        });
-    });
-
+render();
 </script>
-
 </body>
 </html>
